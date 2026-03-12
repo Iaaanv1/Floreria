@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florería Serenidad | Arreglos Fúnebres</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f2ed;
+    --beige: #e8e0d5;
+    --warm-white: #faf8f5;
+    --charcoal: #2a2a2a;
+    --soft-black: #1a1a1a;
+    --forest: #2c3e2d;
+    --forest-light: #3d5c3e;
+    --gold: #b8a88a;
+    --muted: #7a7570;
+    --border: #d5cec5;
+    --shadow: rgba(42,42,42,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal.delay-1 { transition-delay: 0.1s; }
+  .reveal.delay-2 { transition-delay: 0.2s; }
+  .reveal.delay-3 { transition-delay: 0.3s; }
+  .reveal.delay-4 { transition-delay: 0.4s; }
+  .reveal.delay-5 { transition-delay: 0.5s; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,248,245,0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px var(--shadow); }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--soft-black);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-brand span { color: var(--forest); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--forest); }
+
+  .nav-whatsapp {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--forest);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .nav-whatsapp:hover { background: var(--forest-light); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: none; }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--charcoal); transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    background: var(--soft-black);
+    position: relative;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 60% 50%, rgba(44,62,45,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 80% 30%, rgba(44,62,45,0.2) 0%, transparent 60%);
+  }
+
+  /* Decorative leaves */
+  .hero-deco {
+    position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+    width: 55vw; max-width: 700px;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 640px;
+    padding: 80px 0;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 32px; height: 1px; background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.08;
+    color: var(--cream);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+
+  .hero p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(245,242,237,0.7);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--forest);
+    color: white;
+    border: none;
+    padding: 15px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 100px;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  }
+  .btn-primary:hover {
+    background: var(--forest-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(44,62,45,0.4);
+  }
+
+  .btn-urgent {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245,242,237,0.3);
+    padding: 15px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 100px;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s;
+  }
+  .btn-urgent:hover {
+    background: rgba(245,242,237,0.08);
+    border-color: rgba(245,242,237,0.6);
+    transform: translateY(-2px);
+  }
+  .btn-urgent .dot {
+    width: 8px; height: 8px;
+    background: #ef4444;
+    border-radius: 50%;
+    animation: pulse-dot 1.5s infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+  }
+  .trust-inner {
+    display: flex; align-items: center; justify-content: center;
+    gap: 40px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .trust-item svg { color: var(--forest); }
+
+  /* ── SECTION HEADER ── */
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--soft-black);
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--forest); }
+  .section-divider {
+    width: 48px; height: 1px; background: var(--gold);
+    margin: 20px auto 0;
+  }
+
+  /* ── CATALOG ── */
+  #catalogo { padding: 96px 0; background: var(--warm-white); }
+
+  .filter-bar {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .filter-btn {
+    padding: 8px 22px;
+    border: 1px solid var(--border);
+    background: transparent;
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.22s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: white;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(42,42,42,0.12);
+  }
+
+  .card-image {
+    position: relative; aspect-ratio: 4/3; overflow: hidden;
+    background: var(--beige);
+  }
+  .card-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .product-card:hover .card-image img { transform: scale(1.06); }
+
+  .card-badge {
+    position: absolute; top: 12px; left: 12px;
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 100px;
+    font-weight: 500;
+  }
+  .badge-available { background: rgba(44,62,45,0.9); color: white; }
+  .badge-limited { background: rgba(184,168,138,0.9); color: white; }
+
+  .card-body { padding: 22px; }
+  .card-category {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400;
+    color: var(--soft-black); margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 500;
+    color: var(--forest);
+  }
+  .card-price span { font-size: 1rem; color: var(--muted); font-family: 'Jost', sans-serif; }
+
+  .btn-card {
+    background: var(--forest);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.22s, transform 0.2s;
+  }
+  .btn-card:hover { background: var(--forest-light); transform: scale(1.04); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(26,26,26,0.7);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: white;
+    border-radius: 16px;
+    max-width: 860px; width: 100%;
+    max-height: 92vh; overflow-y: auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    transform: translateY(20px) scale(0.97);
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-image { position: relative; }
+  .modal-image img {
+    width: 100%; height: 100%; min-height: 340px;
+    object-fit: cover; border-radius: 16px 0 0 16px;
+  }
+
+  .modal-body { padding: 40px 36px; display: flex; flex-direction: column; gap: 16px; }
+  .modal-category { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 400; color: var(--soft-black); line-height: 1.15; }
+  .modal-price { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--forest); }
+  .modal-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+  .modal-availability { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--forest); }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--forest); }
+  .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+
+  .btn-order-modal {
+    background: var(--forest);
+    color: white; border: none;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer; width: 100%;
+    transition: background 0.22s, transform 0.2s;
+  }
+  .btn-order-modal:hover { background: var(--forest-light); transform: translateY(-2px); }
+
+  .btn-close-modal {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid var(--border);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.1rem; color: var(--charcoal);
+    transition: background 0.2s;
+  }
+  .btn-close-modal:hover { background: white; }
+
+  /* ── ORDER FORM ── */
+  #pedido { padding: 96px 0; background: var(--cream); }
+
+  .form-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); font-weight: 500;
+  }
+
+  input, select, textarea {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.92rem;
+    color: var(--charcoal);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    transition: border-color 0.22s, box-shadow 0.22s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(44,62,45,0.1);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .form-note {
+    font-size: 0.8rem; color: var(--muted); text-align: center;
+    margin-top: 12px; line-height: 1.6;
+  }
+
+  .btn-submit {
+    width: 100%; background: var(--forest); color: white; border: none;
+    padding: 17px 32px; border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  }
+  .btn-submit:hover {
+    background: var(--forest-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(44,62,45,0.35);
+  }
+
+  .btn-urgent-order {
+    width: 100%; background: transparent;
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    padding: 13px 32px; border-radius: 100px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.22s; margin-top: 10px;
+    text-decoration: none;
+  }
+  .btn-urgent-order:hover { background: var(--charcoal); color: white; }
+
+  /* ── CONTACT ── */
+  #contacto { padding: 96px 0; background: var(--soft-black); }
+  #contacto .section-title { color: var(--cream); }
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .contact-item {
+    background: rgba(255,255,255,0.04);
+    padding: 36px 28px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.25s;
+  }
+  .contact-item:last-child { border-right: none; }
+  .contact-item:hover { background: rgba(255,255,255,0.07); }
+  .contact-icon { font-size: 1.6rem; margin-bottom: 14px; }
+  .contact-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .contact-value { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--cream); }
+  .contact-value a { color: inherit; text-decoration: none; }
+  .contact-value a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--soft-black);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 28px 24px;
+    text-align: center;
+  }
+  footer p { font-size: 0.78rem; color: rgba(245,242,237,0.3); }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 150;
+    background: #25D366;
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: float-in 0.6s 1s both;
+  }
+  .wa-float:hover {
+    transform: scale(1.1) translateY(-2px);
+    box-shadow: 0 12px 36px rgba(37,211,102,0.55);
+  }
+  @keyframes float-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .wa-tooltip {
+    position: absolute; right: 70px; white-space: nowrap;
+    background: var(--soft-black);
+    color: white; font-size: 0.78rem; letter-spacing: 0.04em;
+    padding: 7px 14px; border-radius: 8px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .wa-float:hover .wa-tooltip { opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .modal { grid-template-columns: 1fr; }
+    .modal-image img { min-height: 220px; border-radius: 16px 16px 0 0; }
+    .modal-image img { border-radius: 16px 16px 0 0; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .hero-content { padding: 48px 0; }
+    .trust-inner { gap: 20px; }
+    nav { padding: 0 16px; }
+  }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    display: none; flex-direction: column; gap: 0;
+    position: fixed; inset: 0; top: 64px; z-index: 99;
+    background: var(--warm-white);
+    padding: 24px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-size: 1.3rem; font-family: 'Cormorant Garamond', serif;
+    color: var(--charcoal); text-decoration: none;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+  }
+
+  /* ── HERO SCROLL INDICATOR ── */
+  .scroll-indicator {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(245,242,237,0.4); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── GALLERY ROW ── */
+  .gallery-row {
+    display: flex; gap: 12px; overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .gallery-row::-webkit-scrollbar { display: none; }
+  .gallery-thumb {
+    flex-shrink: 0; width: 72px; height: 72px; border-radius: 8px;
+    overflow: hidden; border: 2px solid transparent; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .gallery-thumb.active { border-color: var(--forest); }
+  .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Organic SVG decoration */
+  .hero-leaf {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 55%; opacity: 0.035; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-brand">✦ <span>Serenidad</span> Flores</a>
+  <ul class="nav-links">
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#pedido">Hacer Pedido</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/5512345678" class="nav-whatsapp" target="_blank">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Contactar
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#catalogo" onclick="closeMobileNav()">Catálogo</a>
+  <a href="#pedido" onclick="closeMobileNav()">Hacer Pedido</a>
+  <a href="#contacto" onclick="closeMobileNav()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <!-- Decorative SVG leaves -->
+  <svg class="hero-leaf" viewBox="0 0 600 800" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M500 400 C500 200 350 50 200 100 C50 150 80 350 150 450 C220 550 350 650 500 400Z" opacity="0.6"/>
+    <path d="M550 300 C580 100 420 -50 280 30 C140 110 130 290 200 420 C270 550 380 600 550 300Z" opacity="0.4"/>
+    <path d="M460 550 C500 380 380 220 250 270 C120 320 110 500 170 610 C230 720 360 800 460 550Z" opacity="0.3"/>
+    <path d="M380 650 C440 480 310 300 160 360 C10 420 50 620 140 720 C230 820 310 860 380 650Z" opacity="0.2"/>
+  </svg>
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal">Florería de Confianza · Servicio 24h</p>
+      <h1 class="reveal delay-1">
+        Arreglos que<br><em>honran</em> con<br>dignidad
+      </h1>
+      <p class="reveal delay-2">
+        En los momentos más difíciles, te acompañamos con arreglos florales 
+        fúnebres elaborados con cuidado y entregados con puntualidad.
+      </p>
+      <div class="hero-actions reveal delay-3">
+        <a href="#catalogo" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h8"/></svg>
+          Ver catálogo
+        </a>
+        <a href="#pedido" class="btn-urgent" id="urgent-btn">
+          <span class="dot"></span>
+          Pedido urgente
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Desliza
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Servicio 24 horas
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+      Entrega a domicilio
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Pedido seguro
+    </div>
+    <div class="trust-item">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a2 2 0 011.99-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.91 15a16 16 0 006.29 6.29l.61-.61a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 22.93z"/></svg>
+      Pedido por WhatsApp
+    </div>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<section id="catalogo">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Nuestra colección</p>
+      <h2 class="section-title">Arreglos <em>disponibles</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="0-1500">Hasta $1,500</button>
+      <button class="filter-btn" data-filter="1500-3000">$1,500 – $3,000</button>
+      <button class="filter-btn" data-filter="3000+">Más de $3,000</button>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid">
+
+      <!-- PRODUCT 1 -->
+      <div class="product-card reveal delay-1" data-price="1200" onclick="openModal('corona-blanca')">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1490750967868-88df5691cc3b?w=700&q=85&auto=format&fit=crop" alt="Corona Blanca Serenidad" loading="lazy">
+          <span class="card-badge badge-available">Disponible</span>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Corona Fúnebre</p>
+          <h3 class="card-name">Corona Blanca Serenidad</h3>
+          <p class="card-desc">Elegante corona de rosas blancas y lilies, símbolo de pureza y paz.</p>
+          <div class="card-footer">
+            <p class="card-price">$1,200 <span>MXN</span></p>
+            <button class="btn-card" onclick="event.stopPropagation(); openModal('corona-blanca')">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 2 -->
+      <div class="product-card reveal delay-2" data-price="2400" onclick="openModal('arreglo-clasico')">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=700&q=85&auto=format&fit=crop" alt="Arreglo Clásico Imperial" loading="lazy">
+          <span class="card-badge badge-available">Disponible</span>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Arreglo Floral</p>
+          <h3 class="card-name">Arreglo Clásico Imperial</h3>
+          <p class="card-desc">Arreglo en tono crema y verde con crisantemos, rosas y follaje selecto.</p>
+          <div class="card-footer">
+            <p class="card-price">$2,400 <span>MXN</span></p>
+            <button class="btn-card" onclick="event.stopPropagation(); openModal('arreglo-clasico')">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 3 -->
+      <div class="product-card reveal delay-3" data-price="3800" onclick="openModal('ofrenda-premium')">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=700&q=85&auto=format&fit=crop" alt="Ofrenda Premium" loading="lazy">
+          <span class="card-badge badge-limited">Últimas piezas</span>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Ofrenda Premium</p>
+          <h3 class="card-name">Ofrenda Premium Eternity</h3>
+          <p class="card-desc">Composición de orquídeas blancas, gardenias y verdes exóticos. Máxima elegancia.</p>
+          <div class="card-footer">
+            <p class="card-price">$3,800 <span>MXN</span></p>
+            <button class="btn-card" onclick="event.stopPropagation(); openModal('ofrenda-premium')">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 4 -->
+      <div class="product-card reveal delay-1" data-price="900" onclick="openModal('ramo-condolencias')">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1487530811015-780f2cb6b4d7?w=700&q=85&auto=format&fit=crop" alt="Ramo de Condolencias" loading="lazy">
+          <span class="card-badge badge-available">Disponible</span>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Ramo Fúnebre</p>
+          <h3 class="card-name">Ramo de Condolencias</h3>
+          <p class="card-desc">Suave ramo de flores blancas y verdes, expresión sencilla y sincera de acompañamiento.</p>
+          <div class="card-footer">
+            <p class="card-price">$900 <span>MXN</span></p>
+            <button class="btn-card" onclick="event.stopPropagation(); openModal('ramo-condolencias')">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 5 -->
+      <div class="product-card reveal delay-2" data-price="1800" onclick="openModal('centro-altar')">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=700&q=85&auto=format&fit=crop" alt="Centro de Altar Elegante" loading="lazy">
+          <span class="card-badge badge-available">Disponible</span>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Centro de Altar</p>
+          <h3 class="card-name">Centro de Altar Elegante</h3>
+          <p class="card-desc">Composición redonda con peonías, rosas crema y eucalipto. Perfecta para la capilla.</p>
+          <div class="card-footer">
+            <p class="card-price">$1,800 <span>MXN</span></p>
+            <button class="btn-card" onclick="event.stopPropagation(); openModal('centro-altar')">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT 6 -->
+      <div class="product-card reveal delay-3" data-price="2900" onclick="openModal('corona-verde')">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1563241527-3004b7be0b75?w=700&q=85&auto=format&fit=crop" alt="Corona Verde y Blanco Natural" loading="lazy">
+          <span class="card-badge badge-available">Disponible</span>
+        </div>
+        <div class="card-body">
+          <p class="card-category">Corona Natural</p>
+          <h3 class="card-name">Corona Verde y Blanco Natural</h3>
+          <p class="card-desc">Corona con vegetación silvestre, flores blancas y ramas naturales. Estilo orgánico y sereno.</p>
+          <div class="card-footer">
+            <p class="card-price">$2,900 <span>MXN</span></p>
+            <button class="btn-card" onclick="event.stopPropagation(); openModal('corona-verde')">Pedir</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="pedido">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Proceso sencillo</p>
+      <h2 class="section-title">Realizar <em>pedido</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div style="max-width: 680px; margin: 0 auto;" class="reveal delay-1">
+      <div style="background:white; border-radius:16px; padding:40px; border:1px solid var(--border); box-shadow: 0 4px 32px var(--shadow);">
+        <div class="form-grid" id="order-form">
+          <div class="form-group">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" placeholder="Juan García" required>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono *</label>
+            <input type="tel" id="telefono" placeholder="55 1234 5678" required>
+          </div>
+          <div class="form-group full">
+            <label for="arreglo">Arreglo seleccionado *</label>
+            <select id="arreglo" required>
+              <option value="">— Selecciona un arreglo —</option>
+              <option value="Ramo de Condolencias ($900)">Ramo de Condolencias — $900</option>
+              <option value="Corona Blanca Serenidad ($1,200)">Corona Blanca Serenidad — $1,200</option>
+              <option value="Centro de Altar Elegante ($1,800)">Centro de Altar Elegante — $1,800</option>
+              <option value="Arreglo Clásico Imperial ($2,400)">Arreglo Clásico Imperial — $2,400</option>
+              <option value="Corona Verde y Blanco Natural ($2,900)">Corona Verde y Blanco Natural — $2,900</option>
+              <option value="Ofrenda Premium Eternity ($3,800)">Ofrenda Premium Eternity — $3,800</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="mensaje">Mensaje para la tarjeta</label>
+            <textarea id="mensaje" placeholder="Con cariño de la familia García..."></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="direccion">Dirección de entrega *</label>
+            <input type="text" id="direccion" placeholder="Calle, número, colonia, ciudad" required>
+          </div>
+          <div class="form-group">
+            <label for="fecha">Fecha de entrega *</label>
+            <input type="date" id="fecha" required>
+          </div>
+          <div class="form-group">
+            <label for="hora">Hora aproximada</label>
+            <input type="time" id="hora">
+          </div>
+          <div class="form-group full">
+            <button class="btn-submit" onclick="sendWhatsApp()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enviar pedido por WhatsApp
+            </button>
+            <a href="https://wa.me/5512345678?text=Necesito%20un%20pedido%20urgente" target="_blank" class="btn-urgent-order">
+              <span class="dot" style="background:#ef4444"></span>
+              Pedido urgente · Llamar directo
+            </a>
+          </div>
+        </div>
+        <p class="form-note">Al enviar, se abrirá WhatsApp con tu pedido listo para confirmar.<br>Te responderemos en menos de 15 minutos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Estamos aquí</p>
+      <h2 class="section-title" style="color:var(--cream)">Información de <em style="color:var(--gold)">contacto</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid reveal delay-1">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <p class="contact-label">Dirección</p>
+        <p class="contact-value">Av. Floresta 214,<br>Col. Jardines</p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <p class="contact-label">WhatsApp & Teléfono</p>
+        <p class="contact-value"><a href="https://wa.me/5512345678">55 1234 5678</a></p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <p class="contact-label">Horario</p>
+        <p class="contact-value">Atención 24 hrs<br>todos los días</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Florería Serenidad · Diseñado para acompañarte en cada momento · <a href="https://wa.me/5512345678" style="color:var(--gold); text-decoration:none">WhatsApp</a></p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5512345678" class="wa-float" target="_blank" title="Contactar por WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="wa-tooltip">Escríbenos ahora</span>
+</a>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-image" id="modal-image-wrap">
+      <img id="modal-img" src="" alt="">
+      <button class="btn-close-modal" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-category" id="modal-category"></p>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-price" id="modal-price"></p>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-availability">
+        <span class="avail-dot"></span>
+        <span id="modal-avail"></span>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-order-modal" onclick="selectArreglo()">
+          Pedir este arreglo →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── PRODUCTS DATA ──
+  const products = {
+    'corona-blanca': {
+      category: 'Corona Fúnebre',
+      name: 'Corona Blanca Serenidad',
+      price: '$1,200 MXN',
+      desc: 'Elegante corona de rosas blancas y lilies, símbolo de pureza y paz. Ideal para expresar condolencias con dignidad. Incluye base estructurada con follaje verde selecto.',
+      img: 'https://images.unsplash.com/photo-1490750967868-88df5691cc3b?w=900&q=90&auto=format&fit=crop',
+      avail: 'Disponible — entrega en 2-4 hrs',
+      selectVal: 'Corona Blanca Serenidad ($1,200)'
+    },
+    'arreglo-clasico': {
+      category: 'Arreglo Floral',
+      name: 'Arreglo Clásico Imperial',
+      price: '$2,400 MXN',
+      desc: 'Arreglo en tono crema y verde con crisantemos, rosas y follaje selecto. Elegancia clásica para rendir un homenaje memorable y significativo.',
+      img: 'https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=900&q=90&auto=format&fit=crop',
+      avail: 'Disponible — entrega en 2-4 hrs',
+      selectVal: 'Arreglo Clásico Imperial ($2,400)'
+    },
+    'ofrenda-premium': {
+      category: 'Ofrenda Premium',
+      name: 'Ofrenda Premium Eternity',
+      price: '$3,800 MXN',
+      desc: 'Composición exclusiva de orquídeas blancas, gardenias y verdes exóticos. La expresión máxima de respeto y cariño para un ser querido.',
+      img: 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=900&q=90&auto=format&fit=crop',
+      avail: 'Últimas piezas — ¡Reserva ahora!',
+      selectVal: 'Ofrenda Premium Eternity ($3,800)'
+    },
+    'ramo-condolencias': {
+      category: 'Ramo Fúnebre',
+      name: 'Ramo de Condolencias',
+      price: '$900 MXN',
+      desc: 'Suave ramo de flores blancas y verdes, expresión sencilla y sincera de acompañamiento. Incluye listón y tarjeta personalizada.',
+      img: 'https://images.unsplash.com/photo-1487530811015-780f2cb6b4d7?w=900&q=90&auto=format&fit=crop',
+      avail: 'Disponible — entrega en 2-4 hrs',
+      selectVal: 'Ramo de Condolencias ($900)'
+    },
+    'centro-altar': {
+      category: 'Centro de Altar',
+      name: 'Centro de Altar Elegante',
+      price: '$1,800 MXN',
+      desc: 'Composición redonda con peonías, rosas crema y eucalipto. Perfecta para colocar en la capilla o junto al ataúd. Diseño simétrico y armonioso.',
+      img: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=900&q=90&auto=format&fit=crop',
+      avail: 'Disponible — entrega en 2-4 hrs',
+      selectVal: 'Centro de Altar Elegante ($1,800)'
+    },
+    'corona-verde': {
+      category: 'Corona Natural',
+      name: 'Corona Verde y Blanco Natural',
+      price: '$2,900 MXN',
+      desc: 'Corona con vegetación silvestre, flores blancas y ramas naturales. Estilo orgánico y sereno que transmite conexión con la naturaleza y serenidad.',
+      img: 'https://images.unsplash.com/photo-1563241527-3004b7be0b75?w=900&q=90&auto=format&fit=crop',
+      avail: 'Disponible — entrega en 2-4 hrs',
+      selectVal: 'Corona Verde y Blanco Natural ($2,900)'
+    }
+  };
+
+  let currentProduct = null;
+
+  // ── MODAL ──
+  function openModal(id) {
+    const p = products[id];
+    if (!p) return;
+    currentProduct = p;
+    document.getElementById('modal-img').src = p.img;
+    document.getElementById('modal-img').alt = p.name;
+    document.getElementById('modal-category').textContent = p.category;
+    document.getElementById('modal-title').textContent = p.name;
+    document.getElementById('modal-price').textContent = p.price;
+    document.getElementById('modal-desc').textContent = p.desc;
+    document.getElementById('modal-avail').textContent = p.avail;
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+  }
+  function closeModalDirect() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+    currentProduct = null;
+  }
+
+  function selectArreglo() {
+    if (!currentProduct) return;
+    closeModalDirect();
+    const sel = document.getElementById('arreglo');
+    sel.value = currentProduct.selectVal;
+    setTimeout(() => {
+      document.getElementById('pedido').scrollIntoView({ behavior: 'smooth' });
+      sel.focus();
+    }, 300);
+  }
+
+  // ── WHATSAPP ──
+  const WA_NUMBER = '5512345678';
+
+  function sendWhatsApp() {
+    const nombre    = document.getElementById('nombre').value.trim();
+    const telefono  = document.getElementById('telefono').value.trim();
+    const arreglo   = document.getElementById('arreglo').value;
+    const mensaje   = document.getElementById('mensaje').value.trim();
+    const direccion = document.getElementById('direccion').value.trim();
+    const fecha     = document.getElementById('fecha').value;
+    const hora      = document.getElementById('hora').value;
+
+    if (!nombre || !telefono || !arreglo || !direccion || !fecha) {
+      alert('Por favor completa los campos obligatorios (*)');
+      return;
+    }
+
+    const fechaFmt = fecha
+      ? new Date(fecha + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })
+      : '—';
+    const horaFmt = hora || 'Sin especificar';
+
+    const text = [
+      '🌿 *Nuevo pedido — Florería Serenidad*',
+      '',
+      `🌸 *Arreglo:* ${arreglo}`,
+      `👤 *Cliente:* ${nombre}`,
+      `📞 *Teléfono:* ${telefono}`,
+      mensaje ? `💌 *Mensaje en tarjeta:* ${mensaje}` : '',
+      `📍 *Dirección de entrega:* ${direccion}`,
+      `📅 *Fecha:* ${fechaFmt}`,
+      `⏰ *Hora aprox.:* ${horaFmt}`,
+      '',
+      '_Pedido realizado desde el sitio web._'
+    ].filter(Boolean).join('\n');
+
+    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  }
+
+  // ── FILTERS ──
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.product-card').forEach(card => {
+        const price = parseInt(card.dataset.price);
+        let show = true;
+        if (f === '0-1500') show = price <= 1500;
+        else if (f === '1500-3000') show = price > 1500 && price <= 3000;
+        else if (f === '3000+') show = price > 3000;
+        card.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // ── MOBILE MENU ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-nav').classList.toggle('open');
+  });
+  function closeMobileNav() {
+    document.getElementById('mobile-nav').classList.remove('open');
+  }
+
+  // ── KEYBOARD ESC ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModalDirect();
+  });
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── SET MIN DATE ──
+  const dateInput = document.getElementById('fecha');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+</script>
+</body>
+</html>
